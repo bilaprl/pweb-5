@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Inventaris Barang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-box-seam me-2"></i>InventarisKu
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 border-bottom-0">
+                <h5 class="mb-0 text-primary fw-bold">Daftar Inventaris Barang</h5>
+                <a href="/barang/create" class="btn btn-primary btn-sm px-3 rounded-pill shadow-sm">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah Barang
+                </a>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Kode</th>
+                                <th>Nama Barang</th>
+                                <th>Kategori</th>
+                                <th>Jumlah</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (barang.length> 0) { %>
+                                <% barang.forEach(function(brg) { %>
+                                    <tr>
+                                        <td class="ps-4"><span class="badge bg-secondary">
+                                                <%= brg.kode %>
+                                            </span></td>
+                                        <td class="fw-semibold text-dark">
+                                            <%= brg.nama %>
+                                        </td>
+                                        <td>
+                                            <%= brg.kategori %>
+                                        </td>
+                                        <td>
+                                            <%= brg.jumlah %> Unit
+                                        </td>
+                                        <td class="text-center">
+                                            <a href="/barang/edit/<%= brg.id %>"
+                                                class="btn btn-sm btn-outline-warning rounded-circle me-1" title="Edit">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+
+                                            <form action="/barang/delete/<%= brg.id %>" method="POST" class="d-inline"
+                                                onsubmit="return confirm('Yakin ingin menghapus Barang ini?');">
+                                                <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger rounded-circle" title="Hapus">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <tr>
+                                                <td colspan="5" class="text-center py-5 text-muted">
+                                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                                    Belum ada data barang di inventaris.
+                                                </td>
+                                            </tr>
+                                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
